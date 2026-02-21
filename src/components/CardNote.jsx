@@ -1,12 +1,15 @@
 import React from "react";
 import { Card } from "antd";
 import { Avatar, Tooltip } from "antd";
-import { RiLockLine, RiShareForwardFill, RiStarFill } from "react-icons/ri";
+import { RiLockLine, RiLockUnlockLine, RiShareForwardFill, RiStarFill } from "react-icons/ri";
 
 const CardNote = ({note}) => {
+    let lock = <RiLockUnlockLine size={25} className="text-neutral-600"/>
+    if(note?.status == "Public") lock = <RiLockLine size={25} className="text-neutral-600"/>
+    
     return (
         <div className="relative">
-            <Card className="note-card border-0! rounded-2xl! cursor-pointer" hoverable tabIndex={0}>
+            <Card className="note-card rounded-2xl! cursor-pointer shadow-lg border-neutral-900" hoverable tabIndex={0}>
                 <h3 className="font-semibold mb-2 text-neutral-800 text-xl sm:text-base">
                     {note?.title}
                 </h3>
@@ -30,7 +33,7 @@ const CardNote = ({note}) => {
                     </div>
                     <div className="flex items-center gap-3">
                         <Tooltip title={"Private status"}>
-                            <RiLockLine size={25} className="text-neutral-600"/>
+                            {lock}
                         </Tooltip>
                         <Tooltip title={"Favorite"}>
                             <RiStarFill size={25} className="text-neutral-600"/>
